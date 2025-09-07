@@ -2,11 +2,16 @@ import json
 import time
 from typing import Dict, List, Any
 from galileo.experiments import run_experiment
-from dotenv import load_dotenv
+from dotenv import load_dotenv, find_dotenv
 from galileo import galileo_context
 from galileo.projects import get_project, create_project
 
-load_dotenv("../.env")
+# 1) load global/shared first
+load_dotenv(os.path.expanduser("~/.config/secrets/myapps.env"), override=False)
+# 2) load nearest .env relative to the notebook’s CWD
+load_dotenv(find_dotenv(usecwd=True), override=True)
+# 3) then load hard-coded .env (if present) in root dir to override selectively
+load_dotenv("../.env", override=True)
 
 
 def weather_conversation_function(input_data: Dict[str, Any]) -> str:

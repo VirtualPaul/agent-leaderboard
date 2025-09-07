@@ -14,7 +14,7 @@ from galileo import galileo_context
 from galileo.datasets import get_dataset
 from galileo.experiments import run_experiment, get_experiment, get_experiments
 from galileo.projects import get_project, create_project
-from dotenv import load_dotenv
+from dotenv import load_dotenv, find_dotenv
 from utils import (
     setup_logger,
     log_header,
@@ -27,7 +27,12 @@ from simulator.llm_agent import LLMAgent
 from simulator.tool_simulator import ToolSimulator
 from simulator.user_simulator import UserSimulator
 
-load_dotenv("../.env")
+# 1) load global/shared first
+load_dotenv(os.path.expanduser("~/.config/secrets/myapps.env"), override=False)
+# 2) load nearest .env relative to the notebook’s CWD
+load_dotenv(find_dotenv(usecwd=True), override=True)
+# 3) then load hard-coded .env (if present) in root dir to override selectively
+load_dotenv("../.env", override=True)
 
 # Initialize logger without verbose flag by default
 logger = setup_logger(verbose=False)

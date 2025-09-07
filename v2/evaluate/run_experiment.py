@@ -1,10 +1,14 @@
 import argparse
 from typing import List
 from simulation import run_simulation_experiments
-from dotenv import load_dotenv
+from dotenv import load_dotenv, find_dotenv
 
+# 1) load global/shared first
+load_dotenv(os.path.expanduser("~/.config/secrets/myapps.env"), override=False)
+# 2) load nearest .env relative to the notebook’s CWD
+load_dotenv(find_dotenv(usecwd=True), override=True)
+# 3) then load hard-coded .env (if present) in root dir to override selectively
 load_dotenv("../.env")
-
 
 def parse_list_arg(arg_value: str) -> List[str]:
     """Parse comma-separated list arguments."""
